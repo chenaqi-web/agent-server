@@ -1,0 +1,30 @@
+"""
+API 模块初始化
+
+提供 API 路由配置和健康检查接口。
+"""
+from fastapi import APIRouter, FastAPI
+
+from app.api.v1 import api_router as api_v1_router
+
+# 设置路由
+def setup_routers(app: FastAPI) -> None:
+    """
+    配置 API 路由
+
+    Args:
+        app: FastAPI 应用实例
+    """
+    root_router = APIRouter()
+
+    @root_router.get("/health")
+    async def health_check():
+        """健康检查接口"""
+        return {"status": "healthy", "version": "1.0.0"}
+
+    # 基础路由：比如健康和检测
+    app.include_router(root_router)
+
+    # 业务路由：api下的路由
+    app.include_router(api_v1_router)
+

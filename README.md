@@ -1,2 +1,3 @@
 # agent-server
-这是一个有关agent-server方面的内容
+
+可以首先通过pycharm创建一个peotry的环境，用来管理py项目
