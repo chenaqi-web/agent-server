@@ -1,3 +1,6 @@
+[tool.poetry]
+package-mode = false
+
 [project]
 name = "agent-server"
 version = "0.1.0"
@@ -5,12 +8,16 @@ description = ""
 authors = [
     {name = "cxy",email = "492730753@qq.com"}
 ]
+
 readme = "README.md"
 requires-python = "^3.12"
 dependencies = [
     "fastapi>=0.115.0",
     "uvicorn[standard]>=0.32.0",
     "pydantic-settings>=2.6.0",
+    "chromadb>=0.6.0",
+    "httpx>=0.28.0",
+    "loguru>=0.7.0",
 ]
 
 

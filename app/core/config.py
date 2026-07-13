@@ -14,5 +14,13 @@ class Settings(BaseSettings):
     APP_NAME: str = "agent-server"
     API_V1_PREFIX: str = "/api/v1"
 
+    # Chroma 向量数据库（默认连接本地 Chroma Server）
+    CHROMA_MODE: str = "http"  # http | persistent
+    CHROMA_HOST: str = "127.0.0.1"
+    CHROMA_PORT: int = 8000
+    CHROMA_TENANT: str = "default_tenant"
+    CHROMA_DATABASE: str = "default_database"
+    CHROMA_PERSIST_PATH: str = "./data/chroma"  # persistent 模式时使用
+
 
 settings = Settings()
