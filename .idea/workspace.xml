@@ -2,17 +2,16 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="04a83ff4-d655-4e12-b3d4-ab20f60381a0" name="更改" comment="init">
-      <change afterPath="$PROJECT_DIR$/data/docs/test.docx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/scripts/vector-script/main.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/agent-server.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/agent-server.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.env.example" beforeDir="false" afterPath="$PROJECT_DIR$/.env.example" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/api/v1/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/api/v1/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/api/v1/example.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/api/v1/vector.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/api/v1/vector.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/core/config.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/core/config.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/domain/services/vector_service.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/domain/services/vector_service.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/infras/vector/chroma_client.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/infras/vector/chroma_client.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/infras/vector/vector_dao.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/infras/vector/vector_dao.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/deploy/chroma.md" beforeDir="false" afterPath="$PROJECT_DIR$/deploy/chroma.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/deploy/docker-compose.chroma.yml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/poetry.lock" beforeDir="false" afterPath="$PROJECT_DIR$/poetry.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pyproject.toml" beforeDir="false" afterPath="$PROJECT_DIR$/pyproject.toml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/requirements.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scripts/vector-script/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/vector-script/main.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -62,6 +61,7 @@
     "Python.chunk-script.executor": "Run",
     "Python.main (1).executor": "Run",
     "Python.main.executor": "Run",
+    "Python.vector.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
@@ -85,7 +85,7 @@
       <recent name="$PROJECT_DIR$/app" />
     </key>
   </component>
-  <component name="RunManager" selected="Python.chunk-script">
+  <component name="RunManager" selected="Python.main">
     <configuration name="chunk-script" type="PythonConfigurationType" factoryName="Python" temporary="true">
       <module name="agent-server" />
       <option name="ENV_FILES" value="" />
@@ -134,14 +134,40 @@
       <option name="INPUT_FILE" value="" />
       <method v="2" />
     </configuration>
+    <configuration name="vector" type="PythonConfigurationType" factoryName="Python" temporary="true">
+      <module name="agent-server" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/scripts/vector-script" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="DEBUG_JUST_MY_CODE" value="false" />
+      <option name="RUN_TOOL" value="" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/scripts/vector-script/main.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
     <list>
+      <item itemvalue="Python.vector" />
       <item itemvalue="Python.main" />
       <item itemvalue="Python.chunk-script" />
     </list>
     <recent_temporary>
       <list>
-        <item itemvalue="Python.chunk-script" />
         <item itemvalue="Python.main" />
+        <item itemvalue="Python.vector" />
+        <item itemvalue="Python.chunk-script" />
       </list>
     </recent_temporary>
   </component>
@@ -192,7 +218,15 @@
       <option name="project" value="LOCAL" />
       <updated>1783939529513</updated>
     </task>
-    <option name="localTasksCounter" value="5" />
+    <task id="LOCAL-00005" summary="init">
+      <option name="closed" value="true" />
+      <created>1784013515594</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1784013515594</updated>
+    </task>
+    <option name="localTasksCounter" value="6" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">

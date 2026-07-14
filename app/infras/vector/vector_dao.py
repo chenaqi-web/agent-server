@@ -17,10 +17,19 @@ class VectorDAO:
         return client.get_or_create_collection(name=collection_name)
 
     # 拿到collection列表
-    async def list_collections(self) -> List[str]:
+    async def list_collections(self) -> List[Dict[str, Any]]:
+        """列出所有集合及其统计信息。"""
         client = self._client.get_client()
         collections = client.list_collections()
-        return [coll.name for coll in collections]
+        results: List[Dict[str, Any]] = []
+        for coll in collections:
+            results.append(
+                {
+                    "name": coll.name,
+                    "count": coll.count(),
+                }
+            )
+        return results
 
     async def upsert(
         self,

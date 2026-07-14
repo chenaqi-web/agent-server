@@ -9,7 +9,7 @@ class Settings(BaseSettings):
     )
 
     HOST: str = "0.0.0.0"
-    PORT: int = 8000
+    PORT: int = 8080
     DEBUG: bool = True
     APP_NAME: str = "agent-server"
     API_V1_PREFIX: str = "/api/v1"

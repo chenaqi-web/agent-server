@@ -19,9 +19,8 @@ docker pull chromadb/chroma:1.5.9
 ```bash
 docker run -d \
   --name chromadb \
-  --restart unless-stopped \
   -p 8000:8000 \
-  chromadb/chroma:latest
+  chromadb/chroma:1.5.9
 ```
 
 

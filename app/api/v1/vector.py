@@ -65,6 +65,6 @@ async def delete_vector_documents(
 async def list_vector_collections(
     vector_service: VectorService = Depends(),
 ):
-    """列出所有向量集合"""
+    """列出所有向量集合（含 chunk 数量等统计信息）"""
     collections = await vector_service.list_collections()
     return api_response(code=200, message="成功", data=collections, count=len(collections))

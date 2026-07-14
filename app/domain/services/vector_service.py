@@ -39,7 +39,6 @@ class VectorService:
             "doc_id": doc.doc_id,
             "chunk_no": doc.chunk_no,
             "knowledge_type": doc.knowledge_type,
-            "company_id": doc.company_id or "0",
             "source": doc.source or "",
             "status": doc.status if doc.status is not None else 0,
             "version": doc.version if doc.version is not None else 1,
@@ -102,8 +101,6 @@ class VectorService:
             conditions.append({"knowledge_type": {"$eq": query.knowledge_type}})
         if query.knowledge_domain:
             conditions.append({"knowledge_domain": {"$eq": query.knowledge_domain}})
-        if query.company_id is not None:
-            conditions.append({"company_id": {"$eq": query.company_id}})
         if query.source:
             conditions.append({"source": {"$eq": query.source}})
         if query.doc_id:
@@ -164,7 +161,6 @@ class VectorService:
                     "title": item.get("title", ""),
                     "knowledge_type": item.get("knowledge_type", ""),
                     "knowledge_domain": item.get("knowledge_domain", ""),
-                    "company_id": item.get("company_id", ""),
                     "tags": self._deserialize_tags(item.get("tags")),
                     "source": item.get("source", ""),
                     "status": item.get("status", 0),
@@ -186,5 +182,5 @@ class VectorService:
     ) -> Dict[str, Any]:
         return await self.dao.delete(collection_name=collection_name, ids=chunk_ids)
 
-    async def list_collections(self) -> List[str]:
+    async def list_collections(self) -> List[Dict[str, Any]]:
         return await self.dao.list_collections()
