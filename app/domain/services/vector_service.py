@@ -8,8 +8,7 @@ from app.domain.schemas import VectorDocumentData, VectorSearchQuery
 class VectorService:
     """向量存储与检索服务"""
 
-    DEFAULT_COLLECTION = "knowledge_vector_storage"
-
+    # 构造函数，拿到dao
     def __init__(self):
         self.dao = VectorDAO()
 

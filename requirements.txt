@@ -4,3 +4,5 @@ pydantic-settings>=2.6.0
 chromadb>=0.6.0
 httpx>=0.28.0
 loguru>=0.7.0
+python-docx>=1.2.0
+openpyxl>=3.1.5

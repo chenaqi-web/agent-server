@@ -10,19 +10,15 @@ from app.core.config import settings
 
 class ChromaClient:
     """Chroma 向量数据库客户端单例
-    整个应用只需要维护一个 Chroma 连接，避免每次请求都重新建连。
+    整个应用只需要维护一个 Chroma 连接，避免每次请求都重新建连接。
     用法：ChromaClient().get_client()
     """
 
-    # 类变量：全进程共享，保证无论 new 多少次，拿到的都是同一个 ChromaClient 实例
     _instance: Optional["ChromaClient"] = None
-    # 线程锁：FastAPI 会并发处理请求，加锁防止多个线程同时创建连接
     _lock = threading.Lock()
 
     def __new__(cls) -> "ChromaClient":
         """控制实例创建，实现单例模式。
-
-        为什么用「双重检查」：
         1. 第一次 if：实例已存在时直接返回，避免每次都抢锁，提高性能
         2. with self._lock：只有第一次创建时才加锁，保证线程安全
         3. 第二次 if：防止多个线程同时通过第一次检查后重复创建实例
