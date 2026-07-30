@@ -65,23 +65,6 @@ class VectorService:
         if doc.title:
             return f"{doc.title}\n{doc.content}"
         return doc.content
-
-    async def upsert_document(
-        self,
-        collection_name: str,
-        document: VectorDocumentData,
-    ) -> Dict[str, Any]:
-        chunk_id = self._resolve_chunk_id(document)
-        metadata = self.to_metadata(document)
-        embedding_text = self._build_embedding_text(document)
-
-        return await self.dao.upsert(
-            collection_name=collection_name,
-            ids=[chunk_id],
-            documents=[embedding_text],
-            metadatas=[metadata],
-        )
-
     def _append_range_filter(
         self,
         conditions: List[Dict[str, Any]],
@@ -128,6 +111,22 @@ class VectorService:
             return True
         existing = set(self._deserialize_tags(item_tags))
         return all(tag in existing for tag in required_tags)
+
+    async def upsert_document(
+        self,
+        collection_name: str,
+        document: VectorDocumentData,
+    ) -> Dict[str, Any]:
+        chunk_id = self._resolve_chunk_id(document)
+        metadata = self.to_metadata(document)
+        embedding_text = self._build_embedding_text(document)
+
+        return await self.dao.upsert(
+            collection_name=collection_name,
+            ids=[chunk_id],
+            documents=[embedding_text],
+            metadatas=[metadata],
+        )
 
     async def search_documents(
         self,
