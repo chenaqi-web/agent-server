@@ -12,7 +12,7 @@ class VectorService:
     def __init__(self):
         self.dao = VectorDAO()
 
-    def _resolve_chunk_id(self, doc: VectorDocumentData) -> str:
+    def get_chunk_id(self, doc: VectorDocumentData) -> str:
         if doc.chunk_id:
             return doc.chunk_id
         return f"{doc.doc_id}_{doc.chunk_no}"
@@ -32,7 +32,7 @@ class VectorService:
     def to_metadata(self, doc: VectorDocumentData) -> Dict[str, Any]:
         """将文档模型转换为 Chroma metadata（仅支持标量类型）"""
         now_ts = int(time.time())
-        chunk_id = self._resolve_chunk_id(doc)
+        chunk_id = self.get_chunk_id(doc)
 
         metadata: Dict[str, Any] = {
             "chunk_id": chunk_id,
@@ -61,10 +61,6 @@ class VectorService:
 
         return metadata
 
-    def _build_embedding_text(self, doc: VectorDocumentData) -> str:
-        if doc.title:
-            return f"{doc.title}\n{doc.content}"
-        return doc.content
     def _append_range_filter(
         self,
         conditions: List[Dict[str, Any]],
@@ -112,14 +108,14 @@ class VectorService:
         existing = set(self._deserialize_tags(item_tags))
         return all(tag in existing for tag in required_tags)
 
-    async def upsert_document(
-        self,
-        collection_name: str,
-        document: VectorDocumentData,
-    ) -> Dict[str, Any]:
-        chunk_id = self._resolve_chunk_id(document)
+    # 这里只是插入或者更新一个chunk
+    async def upsert_document(self,collection_name: str,document: VectorDocumentData) -> Dict[str, Any]:
+        chunk_id = self.get_chunk_id(document)
         metadata = self.to_metadata(document)
-        embedding_text = self._build_embedding_text(document)
+        embedding_text = document.content
+        # 提高召回率
+        if document.title:
+             embedding_text = f"{document.title}\n{document.content}"
 
         return await self.dao.upsert(
             collection_name=collection_name,
@@ -128,11 +124,7 @@ class VectorService:
             metadatas=[metadata],
         )
 
-    async def search_documents(
-        self,
-        collection_name: str,
-        query: VectorSearchQuery,
-    ) -> List[Dict[str, Any]]:
+    async def search_documents(self,collection_name: str,query: VectorSearchQuery) -> List[Dict[str, Any]]:
         where = self._build_where_filter(query)
         top_k = query.top_k or 10
         fetch_k = top_k * 3 if query.tags else top_k
@@ -174,11 +166,7 @@ class VectorService:
 
         return formatted_results
 
-    async def delete_documents(
-        self,
-        collection_name: str,
-        chunk_ids: List[str],
-    ) -> Dict[str, Any]:
+    async def delete_documents(self,collection_name: str,chunk_ids: List[str]) -> Dict[str, Any]:
         return await self.dao.delete(collection_name=collection_name, ids=chunk_ids)
 
     async def list_collections(self) -> List[Dict[str, Any]]:
