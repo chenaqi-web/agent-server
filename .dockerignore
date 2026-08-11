@@ -1,0 +1,11 @@
+.git
+.idea
+.env
+__pycache__
+*.py[cod]
+data
+scripts
+README.md
+poetry.lock
+pyproject.toml
+deploy
