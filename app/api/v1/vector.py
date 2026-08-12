@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Body, Depends, Path, status
+from fastapi import APIRouter, Body, Depends, Path, Query, status
 
 from app.core.responses import api_response
 from app.domain.schemas import VectorDocumentData, VectorSearchQuery
@@ -68,3 +68,35 @@ async def list_vector_collections(
     """列出所有向量集合（含 chunk 数量等统计信息）"""
     collections = await vector_service.list_collections()
     return api_response(code=status.HTTP_200_OK, msg="success", data=collections)
+
+
+@router.post("/collections/{collection_name}")
+async def create_vector_collection(
+    collection_name: str = Path(..., description="集合名称"),
+    vector_service: VectorService = Depends(),
+):
+    """新增知识库集合。"""
+    result = await vector_service.create_collection(collection_name.strip())
+    return api_response(code=status.HTTP_200_OK, msg="success", data=result)
+
+
+@router.delete("/collections/{collection_name}")
+async def delete_vector_collection(
+    collection_name: str = Path(..., description="集合名称"),
+    vector_service: VectorService = Depends(),
+):
+    """删除知识库集合及其中的全部向量文档。"""
+    result = await vector_service.delete_collection(collection_name)
+    return api_response(code=status.HTTP_200_OK, msg="success", data=result)
+
+
+@router.get("/collections/{collection_name}/documents")
+async def list_vector_documents(
+    collection_name: str = Path(..., description="集合名称"),
+    page: int = Query(1, ge=1),
+    page_size: int = Query(5, ge=1, le=5),
+    vector_service: VectorService = Depends(),
+):
+    """分页展示指定知识库中的文档基础数据。"""
+    result = await vector_service.list_documents(collection_name, page, page_size)
+    return api_response(code=status.HTTP_200_OK, msg="success", data=result)

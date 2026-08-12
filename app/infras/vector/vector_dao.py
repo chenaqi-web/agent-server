@@ -16,6 +16,16 @@ class VectorDAO:
         client = self._client.get_client()
         return client.get_or_create_collection(name=collection_name)
 
+    async def create_collection(self, collection_name: str) -> Dict[str, Any]:
+        client = self._client.get_client()
+        collection = client.get_or_create_collection(name=collection_name)
+        return {"name": collection.name, "count": collection.count()}
+
+    async def delete_collection(self, collection_name: str) -> Dict[str, Any]:
+        client = self._client.get_client()
+        client.delete_collection(name=collection_name)
+        return {"name": collection_name}
+
     # 拿到collection列表
     async def list_collections(self) -> List[Dict[str, Any]]:
         """列出所有集合及其统计信息。"""
@@ -30,6 +40,17 @@ class VectorDAO:
                 }
             )
         return results
+
+    async def list_documents(
+        self, collection_name: str, offset: int, limit: int
+    ) -> Dict[str, Any]:
+        collection = self._client.get_client().get_collection(name=collection_name)
+        results = collection.get(
+            offset=offset,
+            limit=limit,
+            include=["metadatas", "documents"],
+        )
+        return {"total": collection.count(), "result": results}
 
     async def upsert(
         self,

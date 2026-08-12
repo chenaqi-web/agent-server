@@ -171,3 +171,37 @@ class VectorService:
 
     async def list_collections(self) -> List[Dict[str, Any]]:
         return await self.dao.list_collections()
+
+    async def create_collection(self, collection_name: str) -> Dict[str, Any]:
+        return await self.dao.create_collection(collection_name)
+
+    async def delete_collection(self, collection_name: str) -> Dict[str, Any]:
+        return await self.dao.delete_collection(collection_name)
+
+    async def list_documents(
+        self, collection_name: str, page: int, page_size: int
+    ) -> Dict[str, Any]:
+        offset = (page - 1) * page_size
+        results = await self.dao.list_documents(collection_name, offset, page_size)
+        raw = results["result"]
+        ids = raw.get("ids", [])
+        documents = raw.get("documents", []) or []
+        metadatas = raw.get("metadatas", []) or []
+        items: List[Dict[str, Any]] = []
+        for index, chunk_id in enumerate(ids):
+            metadata = metadatas[index] if index < len(metadatas) else {}
+            items.append(
+                {
+                    "chunk_id": chunk_id,
+                    "doc_id": metadata.get("doc_id", ""),
+                    "chunk_no": metadata.get("chunk_no", 0),
+                    "title": metadata.get("title", ""),
+                    "source": metadata.get("source", ""),
+                    "knowledge_type": metadata.get("knowledge_type", ""),
+                    "status": metadata.get("status", 0),
+                    "created_at": metadata.get("created_at"),
+                    "updated_at": metadata.get("updated_at"),
+                    "content": documents[index] if index < len(documents) else "",
+                }
+            )
+        return {"total": results["total"], "page": page, "page_size": page_size, "items": items}

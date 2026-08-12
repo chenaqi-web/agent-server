@@ -13,8 +13,8 @@ class Settings(BaseSettings):
     )
 
     # 服务启动的配置
-    HOST: str = "0.0.0.0"
-    PORT: int = 8080
+    HOST: str = "127.0.0.1"
+    PORT: int = 8082
     DEBUG: bool = True
     APP_NAME: str = "agent-server"
     API_V1_PREFIX: str = "/api/v1"
