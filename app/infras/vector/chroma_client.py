@@ -54,9 +54,14 @@ class ChromaClient:
             settings.CHROMA_HOST,
             settings.CHROMA_PORT,
         )
+        headers = None
+        if settings.CHROMA_AUTH_TOKEN:
+            headers = {"Authorization": f"Bearer {settings.CHROMA_AUTH_TOKEN}"}
+
         return chromadb.HttpClient(
             host=settings.CHROMA_HOST,
             port=settings.CHROMA_PORT,
             tenant=settings.CHROMA_TENANT,
             database=settings.CHROMA_DATABASE,
+            headers=headers,
         )
