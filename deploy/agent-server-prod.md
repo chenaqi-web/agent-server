@@ -9,14 +9,15 @@
 - Chroma 容器已加入该网络，并且容器名或网络别名为 `chroma`
 - 项目目录：`~/chenaqiweb/backend/agent-server`
 
-## 构建镜像
+## 一.构建镜像
 
 ```bash
 cd ~/newweb/agent-server
 docker build -f deploy/Dockerfile -t renai-agent-server:prod .
 ```
 
-## 启动容器
+## 二.启动容器
+这里是启动容器并加入网络，其次使用的是环境env文件
 
 ```bash
 docker run -d \
@@ -28,7 +29,9 @@ docker run -d \
   renai-agent-server:prod
 ```
 
-## 更新部署
+## 三.更新部署
+
+只需要删除容器即可，重新构建一下镜像，这样有缓存构建更快
 
 ```bash
 cd ~/chenaqiweb/backend/agent-server
