@@ -2,10 +2,7 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="04a83ff4-d655-4e12-b3d4-ab20f60381a0" name="更改" comment="feat：add upsert function">
-      <change beforePath="$PROJECT_DIR$/.env.example" beforeDir="false" afterPath="$PROJECT_DIR$/.env.example" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/core/config.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/core/config.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/infras/vector/chroma_client.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/infras/vector/chroma_client.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -196,8 +193,8 @@
     </list>
     <recent_temporary>
       <list>
-        <item itemvalue="Python.vector" />
         <item itemvalue="Python.main" />
+        <item itemvalue="Python.vector" />
         <item itemvalue="Python.config" />
         <item itemvalue="Python.chunk-script" />
       </list>
@@ -220,7 +217,7 @@
       <workItem from="1786504663156" duration="2352000" />
       <workItem from="1786510776628" duration="2301000" />
       <workItem from="1786530078711" duration="3808000" />
-      <workItem from="1786591762169" duration="7082000" />
+      <workItem from="1786591762169" duration="11325000" />
     </task>
     <task id="LOCAL-00001" summary="init">
       <option name="closed" value="true" />
@@ -286,7 +283,15 @@
       <option name="project" value="LOCAL" />
       <updated>1786438950355</updated>
     </task>
-    <option name="localTasksCounter" value="9" />
+    <task id="LOCAL-00009" summary="feat：add upsert function">
+      <option name="closed" value="true" />
+      <created>1786611565733</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1786611565733</updated>
+    </task>
+    <option name="localTasksCounter" value="10" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -311,7 +316,7 @@
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/agent_server$config.coverage" NAME="config 覆盖结果" MODIFIED="1786509771992" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app/core" />
-    <SUITE FILE_PATH="coverage/agent_server$main.coverage" NAME="main 覆盖结果" MODIFIED="1786610928870" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app" />
+    <SUITE FILE_PATH="coverage/agent_server$main.coverage" NAME="main 覆盖结果" MODIFIED="1786613162594" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app" />
     <SUITE FILE_PATH="coverage/agent_server$vector.coverage" NAME="vector 覆盖结果" MODIFIED="1786611325388" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/scripts/vector-script" />
   </component>
   <component name="github-copilot-workspace">
