@@ -1,10 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="04a83ff4-d655-4e12-b3d4-ab20f60381a0" name="更改" comment="feat：add upsert function">
+    <list default="true" id="04a83ff4-d655-4e12-b3d4-ab20f60381a0" name="更改" comment="feat：add dockerfile prod">
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/_2026_8_11_16_51____.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/在进行更新之前于_2026_8_11_16_51_取消提交了更改_[更改]/shelved.patch" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/deploy/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/deploy/Dockerfile" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/deploy/agent-server-prod.md" beforeDir="false" afterPath="$PROJECT_DIR$/deploy/agent-server-prod.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/api/v1/vector.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/api/v1/vector.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/infras/vector/vector_dao.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/infras/vector/vector_dao.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/poetry.lock" beforeDir="false" afterPath="$PROJECT_DIR$/poetry.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scripts/chunk-script/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/chunk-script/main.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -68,7 +72,7 @@
     &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
     &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
     &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/Applications/cenbo/agent-server/data/docs&quot;,
+    &quot;last_opened_file_path&quot;: &quot;D:/VueProgram/Renai/backend/agent-server/data/docs&quot;,
     &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
     &quot;settings.editor.selected.configurable&quot;: &quot;com.jetbrains.python.configuration.PyActiveSdkModuleConfigurable&quot;,
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
@@ -76,6 +80,8 @@
 }</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="D:\VueProgram\Renai\backend\agent-server\data\docs" />
+      <recent name="D:\VueProgram\Renai\backend\agent-server\embedding" />
       <recent name="$PROJECT_DIR$/data/docs" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
@@ -188,17 +194,17 @@
       <method v="2" />
     </configuration>
     <list>
-      <item itemvalue="Python.config" />
-      <item itemvalue="Python.vector" />
-      <item itemvalue="Python.main" />
       <item itemvalue="Python.chunk-script" />
+      <item itemvalue="Python.config" />
+      <item itemvalue="Python.main" />
+      <item itemvalue="Python.vector" />
     </list>
     <recent_temporary>
       <list>
         <item itemvalue="Python.main" />
+        <item itemvalue="Python.chunk-script" />
         <item itemvalue="Python.vector" />
         <item itemvalue="Python.config" />
-        <item itemvalue="Python.chunk-script" />
       </list>
     </recent_temporary>
   </component>
@@ -220,7 +226,18 @@
       <workItem from="1786510776628" duration="2301000" />
       <workItem from="1786530078711" duration="3808000" />
       <workItem from="1786591762169" duration="13525000" />
-      <workItem from="1786632012354" duration="478000" />
+      <workItem from="1786632012354" duration="770000" />
+      <workItem from="1786676068707" duration="96000" />
+      <workItem from="1786676197016" duration="27000" />
+      <workItem from="1786693658722" duration="754000" />
+      <workItem from="1786694640185" duration="1345000" />
+      <workItem from="1786790203682" duration="123000" />
+      <workItem from="1787136831881" duration="614000" />
+      <workItem from="1787192637345" duration="5217000" />
+      <workItem from="1787824995870" duration="13000" />
+      <workItem from="1789284105845" duration="162000" />
+      <workItem from="1789546710142" duration="3952000" />
+      <workItem from="1790403950208" duration="547000" />
     </task>
     <task id="LOCAL-00001" summary="init">
       <option name="closed" value="true" />
@@ -310,7 +327,15 @@
       <option name="project" value="LOCAL" />
       <updated>1786617334509</updated>
     </task>
-    <option name="localTasksCounter" value="12" />
+    <task id="LOCAL-00012" summary="feat：add dockerfile prod">
+      <option name="closed" value="true" />
+      <created>1786632519177</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1786632519178</updated>
+    </task>
+    <option name="localTasksCounter" value="13" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -331,12 +356,14 @@
     <MESSAGE value="init" />
     <MESSAGE value="feat：add vector function" />
     <MESSAGE value="feat：add upsert function" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat：add upsert function" />
+    <MESSAGE value="feat：add dockerfile prod" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat：add dockerfile prod" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/agent_server$chunk_script.coverage" NAME="chunk-script 覆盖结果" MODIFIED="1787195941488" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/scripts/chunk-script" />
     <SUITE FILE_PATH="coverage/agent_server$config.coverage" NAME="config 覆盖结果" MODIFIED="1786509771992" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app/core" />
-    <SUITE FILE_PATH="coverage/agent_server$main.coverage" NAME="main 覆盖结果" MODIFIED="1786613162594" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app" />
-    <SUITE FILE_PATH="coverage/agent_server$vector.coverage" NAME="vector 覆盖结果" MODIFIED="1786611325388" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/scripts/vector-script" />
+    <SUITE FILE_PATH="coverage/agent_server$main.coverage" NAME="main 覆盖结果" MODIFIED="1787198432184" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app" />
+    <SUITE FILE_PATH="coverage/agent_server$vector.coverage" NAME="vector 覆盖结果" MODIFIED="1786695481738" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/scripts/vector-script" />
   </component>
   <component name="github-copilot-workspace">
     <instructionFileLocations>

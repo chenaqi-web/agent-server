@@ -18,7 +18,7 @@ JSON_DIR = DATA_DIR / "json"   # 切割结果
 CHUNK_TYPE = "question"
 
 # 源文件名（放在 data/docs/ 下）
-INPUT_NAME = "test.docx"
+INPUT_NAME = "AN.docx"
 
 INPUT_PATH = DOCS_DIR / INPUT_NAME
 OUTPUT_PATH = JSON_DIR / f"{Path(INPUT_NAME).stem}切割结果.json"

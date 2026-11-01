@@ -41,9 +41,7 @@ class VectorDAO:
             )
         return results
 
-    async def list_documents(
-        self, collection_name: str, offset: int, limit: int
-    ) -> Dict[str, Any]:
+    async def list_documents(self, collection_name: str, offset: int, limit: int) -> Dict[str, Any]:
         collection = self._client.get_client().get_collection(name=collection_name)
         results = collection.get(
             offset=offset,

@@ -62,9 +62,7 @@ async def delete_vector_documents(
 
 
 @router.get("/collections")
-async def list_vector_collections(
-    vector_service: VectorService = Depends(),
-):
+async def list_vector_collections(vector_service: VectorService = Depends()):
     """列出所有向量集合（含 chunk 数量等统计信息）"""
     collections = await vector_service.list_collections()
     return api_response(code=status.HTTP_200_OK, msg="success", data=collections)
