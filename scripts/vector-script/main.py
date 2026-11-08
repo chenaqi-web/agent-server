@@ -22,16 +22,14 @@ JSON_DIR = DATA_DIR / "json"
 JSON_NAME = "test切割结果.json"
 
 # Chroma 集合名
-COLLECTION_NAME = "test_knowledge"
+COLLECTION_NAME = "default"
 
 # 原文档id
 DOC_ID = "uuid"
 
 # 知识库元数据
-KNOWLEDGE_TYPE = "test"
 KNOWLEDGE_DOMAIN = "test"
 SOURCE = "test"
-TAGS = None
 # ==========================================
 
 
@@ -48,9 +46,7 @@ def chunk_to_document(chunk: dict[str, Any],*,doc_id: str) -> VectorDocumentData
         chunk_no=int(chunk_no),
         content=content,
         title=chunk.get("title"),
-        knowledge_type=KNOWLEDGE_TYPE,
         knowledge_domain=KNOWLEDGE_DOMAIN,
-        tags=TAGS,
         source=SOURCE,
     )
 

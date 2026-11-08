@@ -22,8 +22,6 @@ async def save_vector_document(
         return api_response(code=status.HTTP_400_BAD_REQUEST, msg="请输入源文档 ID(doc_id)")
     if document.chunk_no is None:
         return api_response(code=status.HTTP_400_BAD_REQUEST, msg="请输入分块序号(chunk_no)")
-    if not document.knowledge_type:
-        return api_response(code=status.HTTP_400_BAD_REQUEST, msg="请输入知识类型(knowledge_type)")
 
     result = await vector_service.upsert_document(collection_name, document)
     return api_response(code=status.HTTP_200_OK, msg="success", data=result)
